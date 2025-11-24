@@ -1,302 +1,633 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>VALORANT | Introduction</title>
   <meta name="description" content="VALORANT introduction page: gameplay, agents, maps, modes, and beginner tips." />
   <style>
-    :root{
-      --bg:#07080b;
-      --bg2:#0c0f16;
-      --card:#0f1420;
-      --card2:#12192a;
-      --text:#e6e9ef;
-      --muted:#9aa3b2;
-      --accent:#ff4655; 
-      --accent2:#35f5c5;
-      --ring: 0 0 0 2px rgba(255,70,85,.25), 0 0 24px rgba(255,70,85,.25);
-      --radius:18px;
-      --radius-lg:24px;
-      --shadow: 0 20px 60px rgba(0,0,0,.55);
+    :root {
+      --bg: #07080b;
+      --bg2: #0c0f16;
+      --card: #0f1420;
+      --card2: #12192a;
+      --text: #e6e9ef;
+      --muted: #9aa3b2;
+      --accent: #ff4655;
+      --accent2: #35f5c5;
+      --ring: 0 0 0 2px rgba(255, 70, 85, .25), 0 0 24px rgba(255, 70, 85, .25);
+      --radius: 18px;
+      --radius-lg: 24px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, .55);
       font-synthesis: style;
     }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-      color:var(--text);
-      background:
-        radial-gradient(1200px 700px at 10% -10%, rgba(255,70,85,.18), transparent 60%),
-        radial-gradient(900px 600px at 90% 10%, rgba(53,245,197,.12), transparent 60%),
-        linear-gradient(180deg, var(--bg), var(--bg2) 50%, #050607);
-      overflow-x:hidden;
+
+    * {
+      box-sizing: border-box
     }
-    a{color:inherit;text-decoration:none}
-    .container{width:min(1200px, 92vw); margin:0 auto}
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% -10%, rgba(255, 70, 85, .18), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(53, 245, 197, .12), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2) 50%, #050607);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .container {
+      width: min(1200px, 92vw);
+      margin: 0 auto
+    }
 
     /* ====== Navbar ====== */
-    .nav{
-      position:sticky; top:0; z-index:50;
-      backdrop-filter:saturate(140%) blur(10px);
-      background:rgba(7,8,11,.7);
-      border-bottom:1px solid rgba(255,255,255,.06);
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: rgba(7, 8, 11, .7);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
     }
-    .nav-inner{
-      display:flex; align-items:center; justify-content:space-between;
-      padding:14px 0;
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
     }
-    .brand{
-      display:flex; align-items:center; gap:10px; letter-spacing:.12em;
-      font-weight:800; text-transform:uppercase
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: .12em;
+      font-weight: 800;
+      text-transform: uppercase
     }
-    .brand-badge{
-      width:36px;height:36px;border-radius:10px;
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background:
         conic-gradient(from 140deg, var(--accent), #ff8a94, #6a2bff, var(--accent));
-      box-shadow:var(--ring);
+      box-shadow: var(--ring);
     }
-    .nav-links{display:flex; gap:14px; align-items:center}
-    .nav-links a{
-      font-size:14px; color:var(--muted); padding:8px 10px; border-radius:10px;
-      transition:.2s ease;
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center
     }
-    .nav-links a:hover{color:var(--text); background:rgba(255,255,255,.06)}
-    .nav-cta{
-      display:flex; gap:8px; align-items:center;
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: .2s ease;
     }
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      padding:10px 14px; border-radius:12px; font-weight:700; font-size:14px;
-      border:1px solid rgba(255,255,255,.10);
-      background:linear-gradient(180deg, #131a2b, #0b1020);
-      box-shadow:0 8px 20px rgba(0,0,0,.35);
-      transition:.2s ease; cursor:pointer; user-select:none;
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, .06)
     }
-    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.18)}
-    .btn.accent{
-      background:linear-gradient(180deg, #ff5a67, var(--accent));
-      color:#0b0e14; border-color:transparent; box-shadow:0 10px 30px rgba(255,70,85,.45);
+
+    .nav-cta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, .10);
+      background: linear-gradient(180deg, #131a2b, #0b1020);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+      transition: .2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, .18)
+    }
+
+    .btn.accent {
+      background: linear-gradient(180deg, #ff5a67, var(--accent));
+      color: #0b0e14;
+      border-color: transparent;
+      box-shadow: 0 10px 30px rgba(255, 70, 85, .45);
     }
 
     /* ====== Hero ====== */
-    .hero{
-      position:relative; padding:64px 0 38px;
+    .hero {
+      position: relative;
+      padding: 64px 0 38px;
     }
-    .hero-grid{
-      display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center;
-    }
-    .kicker{
-      display:inline-flex; gap:8px; align-items:center;
-      padding:6px 10px; border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.04);
-      font-size:12px; color:#cdd3de; letter-spacing:.08em;
-    }
-    .hero h1{
-      margin:14px 0 8px; font-size: clamp(30px, 5vw, 52px);
-      line-height:1.05; letter-spacing:.02em;
-    }
-    .hero p{
-      color:var(--muted); font-size: clamp(14px, 2.1vw, 17px);
-      line-height:1.8; margin:0 0 18px;
-    }
-    .hero-actions{display:flex; gap:10px; flex-wrap:wrap}
-    .hero-stats{
-      margin-top:18px; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px;
-    }
-    .stat{
-      background:linear-gradient(180deg, var(--card), #0b101b);
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:14px; padding:12px 14px;
-    }
-    .stat .num{font-weight:900; font-size:20px}
-    .stat .label{color:var(--muted); font-size:12px; margin-top:4px}
 
-    .hero-panel{
-      position:relative; border-radius:var(--radius-lg);
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      /* 左窄右寬 */
+      gap: 26px;
+      align-items: center;
+    }
+
+
+    .kicker {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .04);
+      font-size: 12px;
+      color: #cdd3de;
+      letter-spacing: .08em;
+    }
+
+    .hero h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.05;
+      letter-spacing: .02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(14px, 2.1vw, 17px);
+      line-height: 1.8;
+      margin: 0 0 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .hero-stats {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: linear-gradient(180deg, var(--card), #0b101b);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat .num {
+      font-weight: 900;
+      font-size: 20px
+    }
+
+    .stat .label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px
+    }
+
+    .hero-panel {
+      position: relative;
+      border-radius: var(--radius-lg);
       background:
-        radial-gradient(800px 500px at 10% 0%, rgba(255,70,85,.22), transparent 60%),
-        radial-gradient(800px 500px at 100% 40%, rgba(53,245,197,.18), transparent 60%),
+        radial-gradient(800px 500px at 10% 0%, rgba(255, 70, 85, .22), transparent 60%),
+        radial-gradient(800px 500px at 100% 40%, rgba(53, 245, 197, .18), transparent 60%),
         linear-gradient(180deg, #111628, #0a0e1b);
-      border:1px solid rgba(255,255,255,.10);
-      box-shadow:var(--shadow);
-      overflow:hidden;
-      min-height:360px;
+      border: 1px solid rgba(255, 255, 255, .10);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-height: 440px;
+      /* 原本 360px，往上拉高 */
     }
-    .hero-panel .scanlines{
-      position:absolute; inset:0; opacity:.08; pointer-events:none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255,255,255,.55) 0px,
-        rgba(255,255,255,.55) 1px,
-        transparent 2px,
-        transparent 6px
-      );
-      mix-blend-mode:soft-light;
+
+
+    .hero-panel .scanlines {
+      position: absolute;
+      inset: 0;
+      opacity: .08;
+      pointer-events: none;
+      background: repeating-linear-gradient(to bottom,
+          rgba(255, 255, 255, .55) 0px,
+          rgba(255, 255, 255, .55) 1px,
+          transparent 2px,
+          transparent 6px);
+      mix-blend-mode: soft-light;
     }
-    .hero-panel .glow{
-      position:absolute; width:420px; height:420px; filter:blur(60px);
-      background: radial-gradient(circle, rgba(255,70,85,.9), transparent 60%);
-      top:-160px; left:-140px; opacity:.25;
+
+    .hero-panel .glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      filter: blur(60px);
+      background: radial-gradient(circle, rgba(255, 70, 85, .9), transparent 60%);
+      top: -160px;
+      left: -140px;
+      opacity: .25;
       animation: float 7s ease-in-out infinite;
     }
-    .hero-panel .glow2{
-      position:absolute; width:360px; height:360px; filter:blur(60px);
-      background: radial-gradient(circle, rgba(53,245,197,.9), transparent 60%);
-      bottom:-170px; right:-120px; opacity:.20;
+
+    .hero-panel .glow2 {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      filter: blur(60px);
+      background: radial-gradient(circle, rgba(53, 245, 197, .9), transparent 60%);
+      bottom: -170px;
+      right: -120px;
+      opacity: .20;
       animation: float 8s ease-in-out infinite reverse;
     }
-        .hero-card{
-      position:absolute; inset:auto 18px 18px 18px;
-      background:rgba(7,8,11,.6);
-      border:1px solid rgba(255,255,255,.10);
-      border-radius:16px; padding:14px;
-      display:flex; gap:12px; align-items:center;
+
+    /* 影片容器 */
+    .hero-video {
+      position: absolute;
+      inset: 14px;
+      /* 原本 18px → 改成 14px，四邊都放大一點 */
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
+
+
+    .hero-video video {
+      width: 100%;
+      height: auto;
+      /* 保持比例 */
+      max-height: 100%;
+      /* 不要超出容器 */
+      display: block;
+      border: 0;
+      border-radius: 16px;
+    }
+
+    .hero-card {
+      position: absolute;
+      inset: auto 18px 18px 18px;
+      background: rgba(7, 8, 11, .6);
+      border: 1px solid rgba(255, 255, 255, .10);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
       backdrop-filter: blur(6px);
+      z-index: 2;
     }
-    .chip{
-      font-size:12px; color:#0b0e14; font-weight:800;
-      padding:6px 8px; border-radius:999px;
-      background:linear-gradient(90deg, var(--accent), #ffb4bb);
+
+    .chip {
+      font-size: 12px;
+      color: #0b0e14;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #ffb4bb);
     }
-    .hero-card .small{color:var(--muted); font-size:13px; line-height:1.6}
+
+    .hero-card .small {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6
+    }
 
     /* ====== Sections ====== */
-    section{padding:42px 0}
-    .section-head{
-      display:flex; justify-content:space-between; align-items:end; gap:16px;
-      margin-bottom:14px;
-    }
-    .section-head h2{
-      margin:0; font-size: clamp(20px, 3vw, 28px);
-    }
-    .section-head p{
-      margin:0; color:var(--muted); font-size:14px; line-height:1.7;
-      max-width:720px;
+    section {
+      padding: 42px 0
     }
 
-    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
-    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
-    .card{
-      background:linear-gradient(180deg, var(--card), #0b101b);
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:var(--radius);
-      padding:16px; box-shadow:0 8px 24px rgba(0,0,0,.35);
-      position:relative; overflow:hidden;
-      transition:.2s ease;
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 14px;
     }
-    .card:hover{transform:translateY(-2px); border-color:rgba(255,255,255,.16)}
-    .card .title{
-      display:flex; align-items:center; gap:8px;
-      font-weight:800; letter-spacing:.02em; margin-bottom:6px;
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 28px);
     }
-    .pill{
-      font-size:11px; color:var(--muted);
-      padding:4px 8px; border:1px solid rgba(255,255,255,.12);
-      border-radius:999px; background:rgba(255,255,255,.03)
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 720px;
     }
-    .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card), #0b101b);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      position: relative;
+      overflow: hidden;
+      transition: .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, .16)
+    }
+
+    .card .title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .03)
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8
+    }
 
     /* ====== Agents ====== */
-    .agents{
-      display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
-      margin-top:12px;
+    .agents {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
     }
-    .agent{
-      padding:14px; border-radius:16px;
-      background:linear-gradient(180deg, var(--card), var(--card2));
-      border:1px solid rgba(255,255,255,.09);
-      display:flex; flex-direction:column; gap:8px;
+
+    .agent {
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid rgba(255, 255, 255, .09);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .agent .role{
-      font-size:12px; color:#0b0e14; font-weight:900; letter-spacing:.08em;
-      align-self:flex-start; padding:4px 8px; border-radius:8px;
-      background:linear-gradient(90deg, var(--accent2), #9bffd9);
+
+    .agent .role {
+      font-size: 12px;
+      color: #0b0e14;
+      font-weight: 900;
+      letter-spacing: .08em;
+      align-self: flex-start;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, var(--accent2), #9bffd9);
     }
-    .agent .name{font-weight:900; font-size:18px}
-    .agent .desc{color:var(--muted); font-size:13px; line-height:1.7}
-    .agent .tags{display:flex; gap:6px; flex-wrap:wrap}
-    .tag{
-      font-size:11px; color:#cfd6e2; background:rgba(255,255,255,.06);
-      padding:4px 7px; border-radius:999px; border:1px solid rgba(255,255,255,.08);
+
+    .agent .name {
+      font-weight: 900;
+      font-size: 18px
+    }
+
+    .agent .desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7
+    }
+
+    .agent .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .tag {
+      font-size: 11px;
+      color: #cfd6e2;
+      background: rgba(255, 255, 255, .06);
+      padding: 4px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .08);
     }
 
     /* ====== Modes Tabs ====== */
-    .tabs{
-      display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
-    .tab{
-      padding:8px 12px; border-radius:999px; font-size:13px; font-weight:800;
-      border:1px solid rgba(255,255,255,.10); color:var(--muted);
-      background:rgba(255,255,255,.03); cursor:pointer; transition:.2s ease;
+
+    .tab {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, .10);
+      color: var(--muted);
+      background: rgba(255, 255, 255, .03);
+      cursor: pointer;
+      transition: .2s ease;
     }
-    .tab.active{
-      color:#0b0e14; background:linear-gradient(90deg, var(--accent), #ffb4bb);
-      border-color:transparent;
+
+    .tab.active {
+      color: #0b0e14;
+      background: linear-gradient(90deg, var(--accent), #ffb4bb);
+      border-color: transparent;
     }
+
     /* ====== Modes ====== */
-    .mode-panel{
-      margin-top:12px; display:grid; grid-template-columns:1.2fr .8fr; gap:12px;
+    .mode-panel {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
     }
-    .mode-card{
-      background:linear-gradient(180deg, var(--card), #0b101b);
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:18px; padding:16px;
-      min-height:160px;
+
+    .mode-card {
+      background: linear-gradient(180deg, var(--card), #0b101b);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 160px;
     }
-    .mode-title{font-weight:900; font-size:18px; margin-bottom:6px}
-    .mode-desc{color:var(--muted); font-size:14px; line-height:1.8}
-    .mode-bullets{margin:10px 0 0; padding-left:18px; color:#c7ceda; font-size:14px; line-height:1.7}
+
+    .mode-title {
+      font-weight: 900;
+      font-size: 18px;
+      margin-bottom: 6px
+    }
+
+    .mode-desc {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8
+    }
+
+    .mode-bullets {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: #c7ceda;
+      font-size: 14px;
+      line-height: 1.7
+    }
 
     /* ====== Maps ====== */
-    .maps{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
-    .map{
-      position:relative; padding:0; overflow:hidden; cursor:pointer;
-      min-height:190px;
+    .maps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px
+    }
+
+    .map {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      min-height: 190px;
       background:
-        radial-gradient(500px 200px at 0% 0%, rgba(255,70,85,.28), transparent 60%),
+        radial-gradient(500px 200px at 0% 0%, rgba(255, 70, 85, .28), transparent 60%),
         linear-gradient(180deg, #12182a, #0a0f1c);
     }
-    .map .cover{
-      position:absolute; inset:0;
-      background-image: radial-gradient(circle at 20% 10%, rgba(255,255,255,.08), transparent 35%),
-                        radial-gradient(circle at 70% 30%, rgba(255,255,255,.06), transparent 40%);
-      opacity:.9;
+
+    .map-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55) saturate(1.1);
+      transform: scale(1.02);
     }
-    .map .info{
-      position:absolute; inset:auto 12px 12px 12px;
-      background:rgba(7,8,11,.7);
-      border:1px solid rgba(255,255,255,.10);
-      border-radius:14px; padding:10px 12px; backdrop-filter: blur(6px);
+
+    .map .cover {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, .08), transparent 35%),
+        radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .06), transparent 40%);
+      opacity: .9;
     }
-    .map .name{font-weight:900}
-    .map .meta{color:var(--muted); font-size:12px; margin-top:2px}
-    .map:hover .info{box-shadow:var(--ring)}
+
+    .map .info {
+      position: absolute;
+      inset: auto 12px 12px 12px;
+      background: rgba(7, 8, 11, .7);
+      border: 1px solid rgba(255, 255, 255, .10);
+      border-radius: 14px;
+      padding: 10px 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .map .name {
+      font-weight: 900
+    }
+
+    .map .meta {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px
+    }
+
+    .map:hover .info {
+      box-shadow: var(--ring)
+    }
 
     /* ====== Tips ====== */
-    .tips{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
-    .tip{
-      border-left:3px solid var(--accent);
-      background:linear-gradient(180deg, var(--card), #0b101b);
-      padding:14px 14px 14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.08);
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px
     }
-    .tip .t{font-weight:900; margin-bottom:6px}
-    .tip .d{color:var(--muted); font-size:14px; line-height:1.8}
+
+    .tip {
+      border-left: 3px solid var(--accent);
+      background: linear-gradient(180deg, var(--card), #0b101b);
+      padding: 14px 14px 14px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .tip .t {
+      font-weight: 900;
+      margin-bottom: 6px
+    }
+
+    .tip .d {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8
+    }
 
     /* ====== Footer ====== */
-    footer{
-      padding:28px 0 40px; color:var(--muted); font-size:13px;
-      border-top:1px solid rgba(255,255,255,.06);
-      margin-top:10px;
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      margin-top: 10px;
     }
-    .footer-grid{
-      display:grid; grid-template-columns:1.2fr .8fr; gap:12px; align-items:center
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+      align-items: center
     }
-    .tiny{font-size:12px}
-    </style>
+
+    .tiny {
+      font-size: 12px
+    }
+  </style>
 </head>
+
 <body>
 
   <!-- ===== NAV ===== -->
@@ -314,8 +645,16 @@
         <a href="#tips">Tips</a>
       </div>
       <div class="nav-cta">
-        <a class="btn" href="#agents">Explore Agents</a>
-        <a class="btn accent" href="#modes">Start Playing</a>
+        <a class="btn"
+          href="https://valorant.secure.dyn.riotcdn.net/channels/public/x/installer/current/live.live.ap.exe"
+          target="_blank" rel="noopener noreferrer">
+          Download
+        </a>
+        <a class="btn accent"
+          href="https://playvalorant.com/zh-tw/?utm_campaign=188_904_5784_TWM_VALORANT&wpsrc=Google+AdWords&wpscid=147699126419&wpsnetn=g&wpkwn=%E7%89%B9%E6%88%B0%E8%8B%B1%E8%B1%AA&utm_source=google&wpkmatch=e&wpcrid=652564571407&utm_medium=keyword&wpcid=19895980220&wpkwid=kwd-913654214593&gad_source=1&gad_campaignid=19895980220&gbraid=0AAAAApXCJMFaaVVDL7KqweNjsjwwA5IM5&gclid=Cj0KCQiAoZDJBhC0ARIsAERP-F_9CuqYBIETVxcqZUu-wKpU8mEsiIHpcvDogyCuOvQj7vUopGQGYBcaAr2rEALw_wcB"
+          target="_blank" rel="noopener noreferrer">
+          Start Playing
+        </a>
       </div>
     </div>
   </nav>
@@ -325,7 +664,7 @@
     <div class="hero-grid">
       <div>
         <div class="kicker">5v5 Tactical Shooter ✦ Abilities Meets Gunplay</div>
-        <h1>VALORANT<br/>A Battle of Precision, Abilities, and Team Strategy</h1>
+        <h1>VALORANT<br />A Battle of Precision, Abilities, and Team Strategy</h1>
         <p>
           VALORANT is a 5v5 tactical first-person shooter by Riot Games.
           Play as unique Agents with powerful abilities and sharp gunplay in a round-based battle of attack and defense.
@@ -352,31 +691,22 @@
         </div>
       </div>
 
-      <div class="hero-panel" aria-hidden="true">
+      <div class="hero-panel">
         <div class="glow"></div>
         <div class="glow2"></div>
         <div class="scanlines"></div>
 
-        <div style="position:absolute; inset:18px; display:grid; place-items:center;">
-          <div style="
-            width:100%; height:100%; border-radius:16px;
-            border:1px dashed rgba(255,255,255,.16);
-            display:grid; place-items:center; color:var(--muted); font-size:14px;
-          ">
-            Replace this area with gameplay screenshots or videos
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <div class="chip">Objective</div>
-          <div class="small">
-            Attackers: Plant and defend the Spike<br/>
-            Defenders: Prevent planting or defuse the Spike
-          </div>
+        <!-- 本機影片 -->
+        <div class="hero-video">
+          <!-- 把 src 換成你實際的檔名 / 路徑 -->
+          <video src="videos/meme.mp4" autoplay muted loop playsinline controls>
+            Your browser does not support the video tag.
+          </video>
         </div>
       </div>
     </div>
   </header>
+
   <!-- ===== ABOUT ===== -->
   <section id="about" class="container">
     <div class="section-head">
@@ -397,7 +727,8 @@
       <article class="card">
         <div class="title">Agent Ability System <span class="pill">Role Variety</span></div>
         <p>
-          Each Agent brings flashbangs, smokes, recon tools, movement abilities, or control utilities to shape the battlefield.
+          Each Agent brings flashbangs, smokes, recon tools, movement abilities, or control utilities to shape the
+          battlefield.
         </p>
       </article>
       <article class="card">
@@ -409,6 +740,7 @@
       </article>
     </div>
   </section>
+
   <!-- ===== AGENTS ===== -->
   <section id="agents" class="container">
     <div class="section-head">
@@ -463,8 +795,8 @@
       </div>
     </div>
   </section>
-    
-      <!-- ===== MODES ===== -->
+
+  <!-- ===== MODES ===== -->
   <section id="modes" class="container">
     <div class="section-head">
       <div>
@@ -506,6 +838,7 @@
       </div>
     </div>
   </section>
+
   <!-- ===== MAPS ===== -->
   <section id="maps" class="container">
     <div class="section-head">
@@ -516,50 +849,129 @@
     </div>
 
     <div class="maps">
+      <!-- 1 -->
       <article class="card map" data-map="Ascent">
+        <img class="map-img" src="images/ascent.jpg" alt="Ascent map">
         <div class="cover"></div>
         <div class="info">
           <div class="name">Ascent</div>
           <div class="meta">Two sites | Mid control is crucial</div>
         </div>
       </article>
+
+      <!-- 2 -->
       <article class="card map" data-map="Bind">
+        <img class="map-img" src="images/bind.jpg" alt="Bind map">
         <div class="cover"></div>
         <div class="info">
           <div class="name">Bind</div>
           <div class="meta">Two sites | Teleporters enable fast rotations</div>
         </div>
       </article>
+
+      <!-- 3 -->
       <article class="card map" data-map="Haven">
+        <img class="map-img" src="images/haven.jpg" alt="Haven map">
         <div class="cover"></div>
         <div class="info">
           <div class="name">Haven</div>
           <div class="meta">Three sites | Heavy rotation pressure</div>
         </div>
       </article>
+
+      <!-- 4 -->
       <article class="card map" data-map="Split">
+        <img class="map-img" src="images/split.jpg" alt="Split map">
         <div class="cover"></div>
         <div class="info">
           <div class="name">Split</div>
           <div class="meta">High elevation | Smokes are key</div>
         </div>
       </article>
+
+      <!-- 5 -->
       <article class="card map" data-map="Lotus">
+        <img class="map-img" src="images/lotus.jpg" alt="Lotus map">
         <div class="cover"></div>
         <div class="info">
           <div class="name">Lotus</div>
           <div class="meta">Three sites | Rotating doors & many routes</div>
         </div>
       </article>
+
+      <!-- 6 -->
       <article class="card map" data-map="Sunset">
+        <img class="map-img" src="images/sunset.jpg" alt="Sunset map">
         <div class="cover"></div>
         <div class="info">
           <div class="name">Sunset</div>
           <div class="meta">Two sites | Tight corridors & close angles</div>
         </div>
       </article>
+
+      <!-- 7 -->
+      <article class="card map" data-map="Icebox">
+        <img class="map-img" src="images/icebox.jpg" alt="Icebox map">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Icebox</div>
+          <div class="meta">Vertical fights | Many off-angles</div>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="card map" data-map="Breeze">
+        <img class="map-img" src="images/breeze.jpg" alt="Breeze map">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Breeze</div>
+          <div class="meta">Long sightlines | Open spaces</div>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="card map" data-map="Fracture">
+        <img class="map-img" src="images/fracture.jpg" alt="Fracture map">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Fracture</div>
+          <div class="meta">Wrap-around attack paths</div>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="card map" data-map="Pearl">
+        <img class="map-img" src="images/pearl.jpg" alt="Pearl map">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Pearl</div>
+          <div class="meta">Underwater city | Two sites</div>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="card map" data-map="Abyss">
+        <img class="map-img" src="images/abyss.jpg" alt="Abyss map">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Abyss</div>
+          <div class="meta">No walls | Falling hazard</div>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="card map" data-map="Corrode">
+        <img class="map-img" src="images/corrode.jpg" alt="Corrode map">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Corrode</div>
+          <div class="meta">Lond midroad | Two sites</div>
+        </div>
+      </article>
     </div>
+
   </section>
+
   <!-- ===== TIPS ===== -->
   <section id="tips" class="container">
     <div class="section-head">
@@ -580,7 +992,8 @@
       </div>
       <div class="tip">
         <div class="t">3) Abilities Are Tools, Not Toys</div>
-        <div class="d">Use abilities with purpose: clearing angles, denying space, gaining info, or forcing multi-duels.</div>
+        <div class="d">Use abilities with purpose: clearing angles, denying space, gaining info, or forcing multi-duels.
+        </div>
       </div>
       <div class="tip">
         <div class="t">4) Watch the Minimap</div>
@@ -596,6 +1009,7 @@
       </div>
     </div>
   </section>
+
   <!-- ===== FOOTER ===== -->
   <footer class="container">
     <div class="footer-grid">
@@ -603,10 +1017,7 @@
         <div class="brand" style="margin-bottom:6px">
           <span class="brand-badge"></span><span>VALORANT</span>
         </div>
-        <div class="tiny">
-          This is an unofficial introduction page template.  
-          You may add images, gameplay clips, Agent details, or map screenshots.
-        </div>
+
       </div>
       <div style="text-align:left">
         <div>Quick Links</div>
@@ -620,16 +1031,7 @@
       </div>
     </div>
   </footer>
-  <!-- ===== MODAL ===== -->
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <div class="modal-title" id="modalTitle">Map</div>
-        <button class="close" id="modalClose" aria-label="close">✕</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
+
 
   <script>
     // ===== Modes data =====
@@ -721,23 +1123,23 @@
     const modeMain = document.getElementById("modeMain");
     const modeSide = document.getElementById("modeSide");
 
-    function renderMode(key){
+    function renderMode(key) {
       const m = MODES[key];
       modeMain.innerHTML = `
         <div class="mode-title">${m.title}</div>
         <div class="mode-desc">${m.desc}</div>
-        <ul class="mode-bullets">${m.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+        <ul class="mode-bullets">${m.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
       `;
       modeSide.innerHTML = `
         <div class="mode-title">${m.sideTitle}</div>
         <div class="mode-desc">${m.sideDesc}</div>
-        <ul class="mode-bullets">${m.sideBullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+        <ul class="mode-bullets">${m.sideBullets.map(b => `<li>${b}</li>`).join("")}</ul>
       `;
     }
 
-    tabs.forEach(t=>{
-      t.addEventListener("click", ()=>{
-        tabs.forEach(x=>x.classList.remove("active"));
+    tabs.forEach(t => {
+      t.addEventListener("click", () => {
+        tabs.forEach(x => x.classList.remove("active"));
         t.classList.add("active");
         renderMode(t.dataset.mode);
       });
@@ -745,59 +1147,85 @@
 
     // ===== Maps modal =====
     const MAPS = {
-      Ascent:{
-        title:"Ascent",
-        body:"Mid control is essential, as it affects defensive rotation. Attackers often smoke Mid and push A or B with Initiator utility."
+      Ascent: {
+        title: "Ascent",
+        body: "Mid control is essential, as it affects defensive rotation. Attackers often smoke Mid and push A or B with Initiator utility."
       },
-      Bind:{
-        title:"Bind",
-        body:"Lacks a traditional Mid area, instead using two teleporters for fast rotations. Map control and awareness of TP sounds are crucial."
+      Bind: {
+        title: "Bind",
+        body: "Lacks a traditional Mid area, instead using two teleporters for fast rotations. Map control and awareness of TP sounds are crucial."
       },
-      Haven:{
-        title:"Haven",
-        body:"Three bombsites create heavy defensive rotation stress. Fakes and quick rotations are very effective."
+      Haven: {
+        title: "Haven",
+        body: "Three bombsites create heavy defensive rotation stress. Fakes and quick rotations are very effective."
       },
-      Split:{
-        title:"Split",
-        body:"Vertical angles and tight chokepoints demand strong smoke usage. Defenders excel at holding ground with utility."
+      Split: {
+        title: "Split",
+        body: "Vertical angles and tight chokepoints demand strong smoke usage. Defenders excel at holding ground with utility."
       },
-      Lotus:{
-        title:"Lotus",
-        body:"Three sites and rotating doors create unique routes for attack and defense. Flexible control tools shine here."
+      Lotus: {
+        title: "Lotus",
+        body: "Three sites and rotating doors create unique routes for attack and defense. Flexible control tools shine here."
       },
-      Sunset:{
-        title:"Sunset",
-        body:"Close-quarters map with tight corridors and corner fights. Flash and recon abilities help break defensive setups."
+      Sunset: {
+        title: "Sunset",
+        body: "Close-quarters map with tight corridors and corner fights. Flash and recon abilities help break defensive setups."
+      },
+      Icebox: {
+        title: "Icebox",
+        body: "Multi-level sites and tight angles reward precise utility and coordinated executes."
+      },
+      Breeze: {
+        title: "Breeze",
+        body: "Very long sightlines; Operators and good smoke placement are extremely important."
+      },
+      Fracture: {
+        title: "Fracture",
+        body: "Attackers can pinch sites from multiple directions at once, stressing defender setups."
+      },
+      Pearl: {
+        title: "Pearl",
+        body: "Two-lane mid-centric map where controlling Mid heavily influences rotations."
+      },
+      Abyss: {
+        title: "Abyss",
+        body: "Open gaps and no traditional railings create high-risk, high-reward off-angles and throws."
+      },
+      Corrode: {
+        title: "Corrode",
+        body: "Tight, fast-paced Team Deathmatch map focused on brawls and constant engagements."
       }
     };
+
 
     const modal = document.getElementById("modal");
     const modalTitle = document.getElementById("modalTitle");
     const modalBody = document.getElementById("modalBody");
     const modalClose = document.getElementById("modalClose");
 
-    document.querySelectorAll(".map").forEach(el=>{
-      el.addEventListener("click", ()=>{
+    document.querySelectorAll(".map").forEach(el => {
+      el.addEventListener("click", () => {
         const key = el.dataset.map;
         const m = MAPS[key];
         modalTitle.textContent = m.title;
         modalBody.textContent = m.body;
         modal.classList.add("show");
-        modal.setAttribute("aria-hidden","false");
+        modal.setAttribute("aria-hidden", "false");
       });
     });
 
-    function closeModal(){
+    function closeModal() {
       modal.classList.remove("show");
-      modal.setAttribute("aria-hidden","true");
+      modal.setAttribute("aria-hidden", "true");
     }
     modalClose.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e)=>{
-      if(e.target === modal) closeModal();
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
     });
-    window.addEventListener("keydown",(e)=>{
-      if(e.key === "Escape") closeModal();
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
     });
   </script>
 </body>
+
 </html>
