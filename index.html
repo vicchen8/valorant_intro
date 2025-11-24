@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VALORANT | Introduction</title>
+  <meta name="description" content="VALORANT introduction page: gameplay, agents, maps, modes, and beginner tips." />
+  <style>
+    :root{
+      --bg:#07080b;
+      --bg2:#0c0f16;
+      --card:#0f1420;
+      --card2:#12192a;
+      --text:#e6e9ef;
+      --muted:#9aa3b2;
+      --accent:#ff4655; 
+      --accent2:#35f5c5;
+      --ring: 0 0 0 2px rgba(255,70,85,.25), 0 0 24px rgba(255,70,85,.25);
+      --radius:18px;
+      --radius-lg:24px;
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      font-synthesis: style;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% -10%, rgba(255,70,85,.18), transparent 60%),
+        radial-gradient(900px 600px at 90% 10%, rgba(53,245,197,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2) 50%, #050607);
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px, 92vw); margin:0 auto}
+
+    /* ====== Navbar ====== */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:rgba(7,8,11,.7);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; letter-spacing:.12em;
+      font-weight:800; text-transform:uppercase
+    }
+    .brand-badge{
+      width:36px;height:36px;border-radius:10px;
+      background:
+        conic-gradient(from 140deg, var(--accent), #ff8a94, #6a2bff, var(--accent));
+      box-shadow:var(--ring);
+    }
+    .nav-links{display:flex; gap:14px; align-items:center}
+    .nav-links a{
+      font-size:14px; color:var(--muted); padding:8px 10px; border-radius:10px;
+      transition:.2s ease;
+    }
+    .nav-links a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    .nav-cta{
+      display:flex; gap:8px; align-items:center;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:10px 14px; border-radius:12px; font-weight:700; font-size:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, #131a2b, #0b1020);
+      box-shadow:0 8px 20px rgba(0,0,0,.35);
+      transition:.2s ease; cursor:pointer; user-select:none;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.18)}
+    .btn.accent{
+      background:linear-gradient(180deg, #ff5a67, var(--accent));
+      color:#0b0e14; border-color:transparent; box-shadow:0 10px 30px rgba(255,70,85,.45);
+    }
+
+    /* ====== Hero ====== */
+    .hero{
+      position:relative; padding:64px 0 38px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center;
+    }
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04);
+      font-size:12px; color:#cdd3de; letter-spacing:.08em;
+    }
+    .hero h1{
+      margin:14px 0 8px; font-size: clamp(30px, 5vw, 52px);
+      line-height:1.05; letter-spacing:.02em;
+    }
+    .hero p{
+      color:var(--muted); font-size: clamp(14px, 2.1vw, 17px);
+      line-height:1.8; margin:0 0 18px;
+    }
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap}
+    .hero-stats{
+      margin-top:18px; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px;
+    }
+    .stat{
+      background:linear-gradient(180deg, var(--card), #0b101b);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:14px; padding:12px 14px;
+    }
+    .stat .num{font-weight:900; font-size:20px}
+    .stat .label{color:var(--muted); font-size:12px; margin-top:4px}
+
+    .hero-panel{
+      position:relative; border-radius:var(--radius-lg);
+      background:
+        radial-gradient(800px 500px at 10% 0%, rgba(255,70,85,.22), transparent 60%),
+        radial-gradient(800px 500px at 100% 40%, rgba(53,245,197,.18), transparent 60%),
+        linear-gradient(180deg, #111628, #0a0e1b);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      min-height:360px;
+    }
+    .hero-panel .scanlines{
+      position:absolute; inset:0; opacity:.08; pointer-events:none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.55) 0px,
+        rgba(255,255,255,.55) 1px,
+        transparent 2px,
+        transparent 6px
+      );
+      mix-blend-mode:soft-light;
+    }
+    .hero-panel .glow{
+      position:absolute; width:420px; height:420px; filter:blur(60px);
+      background: radial-gradient(circle, rgba(255,70,85,.9), transparent 60%);
+      top:-160px; left:-140px; opacity:.25;
+      animation: float 7s ease-in-out infinite;
+    }
+    .hero-panel .glow2{
+      position:absolute; width:360px; height:360px; filter:blur(60px);
+      background: radial-gradient(circle, rgba(53,245,197,.9), transparent 60%);
+      bottom:-170px; right:-120px; opacity:.20;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+        .hero-card{
+      position:absolute; inset:auto 18px 18px 18px;
+      background:rgba(7,8,11,.6);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px; padding:14px;
+      display:flex; gap:12px; align-items:center;
+      backdrop-filter: blur(6px);
+    }
+    .chip{
+      font-size:12px; color:#0b0e14; font-weight:800;
+      padding:6px 8px; border-radius:999px;
+      background:linear-gradient(90deg, var(--accent), #ffb4bb);
+    }
+    .hero-card .small{color:var(--muted); font-size:13px; line-height:1.6}
+
+    /* ====== Sections ====== */
+    section{padding:42px 0}
+    .section-head{
+      display:flex; justify-content:space-between; align-items:end; gap:16px;
+      margin-bottom:14px;
+    }
+    .section-head h2{
+      margin:0; font-size: clamp(20px, 3vw, 28px);
+    }
+    .section-head p{
+      margin:0; color:var(--muted); font-size:14px; line-height:1.7;
+      max-width:720px;
+    }
+
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .grid-2{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .card{
+      background:linear-gradient(180deg, var(--card), #0b101b);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      padding:16px; box-shadow:0 8px 24px rgba(0,0,0,.35);
+      position:relative; overflow:hidden;
+      transition:.2s ease;
+    }
+    .card:hover{transform:translateY(-2px); border-color:rgba(255,255,255,.16)}
+    .card .title{
+      display:flex; align-items:center; gap:8px;
+      font-weight:800; letter-spacing:.02em; margin-bottom:6px;
+    }
+    .pill{
+      font-size:11px; color:var(--muted);
+      padding:4px 8px; border:1px solid rgba(255,255,255,.12);
+      border-radius:999px; background:rgba(255,255,255,.03)
+    }
+    .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+
+    /* ====== Agents ====== */
+    .agents{
+      display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
+      margin-top:12px;
+    }
+    .agent{
+      padding:14px; border-radius:16px;
+      background:linear-gradient(180deg, var(--card), var(--card2));
+      border:1px solid rgba(255,255,255,.09);
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .agent .role{
+      font-size:12px; color:#0b0e14; font-weight:900; letter-spacing:.08em;
+      align-self:flex-start; padding:4px 8px; border-radius:8px;
+      background:linear-gradient(90deg, var(--accent2), #9bffd9);
+    }
+    .agent .name{font-weight:900; font-size:18px}
+    .agent .desc{color:var(--muted); font-size:13px; line-height:1.7}
+    .agent .tags{display:flex; gap:6px; flex-wrap:wrap}
+    .tag{
+      font-size:11px; color:#cfd6e2; background:rgba(255,255,255,.06);
+      padding:4px 7px; border-radius:999px; border:1px solid rgba(255,255,255,.08);
+    }
+
+    /* ====== Modes Tabs ====== */
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;
+    }
+    .tab{
+      padding:8px 12px; border-radius:999px; font-size:13px; font-weight:800;
+      border:1px solid rgba(255,255,255,.10); color:var(--muted);
+      background:rgba(255,255,255,.03); cursor:pointer; transition:.2s ease;
+    }
+    .tab.active{
+      color:#0b0e14; background:linear-gradient(90deg, var(--accent), #ffb4bb);
+      border-color:transparent;
+    }
+    /* ====== Modes ====== */
+    .mode-panel{
+      margin-top:12px; display:grid; grid-template-columns:1.2fr .8fr; gap:12px;
+    }
+    .mode-card{
+      background:linear-gradient(180deg, var(--card), #0b101b);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px; padding:16px;
+      min-height:160px;
+    }
+    .mode-title{font-weight:900; font-size:18px; margin-bottom:6px}
+    .mode-desc{color:var(--muted); font-size:14px; line-height:1.8}
+    .mode-bullets{margin:10px 0 0; padding-left:18px; color:#c7ceda; font-size:14px; line-height:1.7}
+
+    /* ====== Maps ====== */
+    .maps{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+    .map{
+      position:relative; padding:0; overflow:hidden; cursor:pointer;
+      min-height:190px;
+      background:
+        radial-gradient(500px 200px at 0% 0%, rgba(255,70,85,.28), transparent 60%),
+        linear-gradient(180deg, #12182a, #0a0f1c);
+    }
+    .map .cover{
+      position:absolute; inset:0;
+      background-image: radial-gradient(circle at 20% 10%, rgba(255,255,255,.08), transparent 35%),
+                        radial-gradient(circle at 70% 30%, rgba(255,255,255,.06), transparent 40%);
+      opacity:.9;
+    }
+    .map .info{
+      position:absolute; inset:auto 12px 12px 12px;
+      background:rgba(7,8,11,.7);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:14px; padding:10px 12px; backdrop-filter: blur(6px);
+    }
+    .map .name{font-weight:900}
+    .map .meta{color:var(--muted); font-size:12px; margin-top:2px}
+    .map:hover .info{box-shadow:var(--ring)}
+
+    /* ====== Tips ====== */
+    .tips{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+    .tip{
+      border-left:3px solid var(--accent);
+      background:linear-gradient(180deg, var(--card), #0b101b);
+      padding:14px 14px 14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.08);
+    }
+    .tip .t{font-weight:900; margin-bottom:6px}
+    .tip .d{color:var(--muted); font-size:14px; line-height:1.8}
+
+    /* ====== Footer ====== */
+    footer{
+      padding:28px 0 40px; color:var(--muted); font-size:13px;
+      border-top:1px solid rgba(255,255,255,.06);
+      margin-top:10px;
+    }
+    .footer-grid{
+      display:grid; grid-template-columns:1.2fr .8fr; gap:12px; align-items:center
+    }
+    .tiny{font-size:12px}
+    </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge"></span>
+        <span>VALORANT</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">Features</a>
+        <a href="#agents">Agents</a>
+        <a href="#modes">Game Modes</a>
+        <a href="#maps">Maps</a>
+        <a href="#tips">Tips</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn" href="#agents">Explore Agents</a>
+        <a class="btn accent" href="#modes">Start Playing</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header id="top" class="hero container">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">5v5 Tactical Shooter ✦ Abilities Meets Gunplay</div>
+        <h1>VALORANT<br/>A Battle of Precision, Abilities, and Team Strategy</h1>
+        <p>
+          VALORANT is a 5v5 tactical first-person shooter by Riot Games.
+          Play as unique Agents with powerful abilities and sharp gunplay in a round-based battle of attack and defense.
+        </p>
+        <div class="hero-actions">
+          <a class="btn accent" href="#about">Learn the Game</a>
+          <a class="btn" href="#maps">View Maps</a>
+          <a class="btn" href="#tips">Beginner Tips</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="num">5v5</div>
+            <div class="label">Attack / Defense</div>
+          </div>
+          <div class="stat">
+            <div class="num">Round-Based</div>
+            <div class="label">Economy & Strategy</div>
+          </div>
+          <div class="stat">
+            <div class="num">Unique Abilities</div>
+            <div class="label">Diverse Tactics</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="glow2"></div>
+        <div class="scanlines"></div>
+
+        <div style="position:absolute; inset:18px; display:grid; place-items:center;">
+          <div style="
+            width:100%; height:100%; border-radius:16px;
+            border:1px dashed rgba(255,255,255,.16);
+            display:grid; place-items:center; color:var(--muted); font-size:14px;
+          ">
+            Replace this area with gameplay screenshots or videos
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="chip">Objective</div>
+          <div class="small">
+            Attackers: Plant and defend the Spike<br/>
+            Defenders: Prevent planting or defuse the Spike
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="container">
+    <div class="section-head">
+      <div>
+        <h2>Game Features</h2>
+        <p>VALORANT blends precise gunplay with tactical abilities, resource management, and team coordination.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="title">Tactical Gunplay <span class="pill">Precision Shooting</span></div>
+        <p>
+          Recoil control, movement accuracy, and crosshair placement matter.
+          Winning fights often comes down to milliseconds and precision.
+        </p>
+      </article>
+      <article class="card">
+        <div class="title">Agent Ability System <span class="pill">Role Variety</span></div>
+        <p>
+          Each Agent brings flashbangs, smokes, recon tools, movement abilities, or control utilities to shape the battlefield.
+        </p>
+      </article>
+      <article class="card">
+        <div class="title">Economy & Strategy <span class="pill">Buy Decisions</span></div>
+        <p>
+          Earn credits each round and decide when to buy, save, force, or full-equip.
+          Economy plays shape the momentum of the entire match.
+        </p>
+      </article>
+    </div>
+  </section>
+  <!-- ===== AGENTS ===== -->
+  <section id="agents" class="container">
+    <div class="section-head">
+      <div>
+        <h2>Agent Roles</h2>
+        <p>Four primary roles that define each Agent's strengths in a team composition.</p>
+      </div>
+    </div>
+
+    <div class="agents">
+      <div class="agent">
+        <div class="role">Duelist</div>
+        <div class="name">Duelists</div>
+        <div class="desc">
+          Entry fraggers who take space, create openings, and secure the first kill.
+          Often equipped with mobility or self-sufficient abilities.
+        </div>
+        <div class="tags">
+          <span class="tag">Entry</span><span class="tag">Aggressive</span><span class="tag">High Mobility</span>
+        </div>
+      </div>
+      <div class="agent">
+        <div class="role" style="background:linear-gradient(90deg,#ffd166,#ffe7a6)">Initiator</div>
+        <div class="name">Initiators</div>
+        <div class="desc">
+          Gather intel, disrupt angles, and help the team safely enter sites.
+          Common tools include recon, flashes, or crowd control.
+        </div>
+        <div class="tags">
+          <span class="tag">Information</span><span class="tag">Setup</span><span class="tag">Angle Clearing</span>
+        </div>
+      </div>
+      <div class="agent">
+        <div class="role" style="background:linear-gradient(90deg,#8ecae6,#b9e3f6)">Sentinel</div>
+        <div class="name">Sentinels</div>
+        <div class="desc">
+          Defensive specialists that hold sites, delay pushes, and watch flanks using traps and healing tools.
+        </div>
+        <div class="tags">
+          <span class="tag">Defense</span><span class="tag">Delay Tools</span><span class="tag">Anti-Flank</span>
+        </div>
+      </div>
+      <div class="agent">
+        <div class="role" style="background:linear-gradient(90deg,#c77dff,#e1b3ff)">Controller</div>
+        <div class="name">Controllers</div>
+        <div class="desc">
+          Use smokes and area-denial abilities to block vision and manipulate engagements.
+        </div>
+        <div class="tags">
+          <span class="tag">Smokes</span><span class="tag">Map Control</span><span class="tag">Space Denial</span>
+        </div>
+      </div>
+    </div>
+  </section>
+    
+      <!-- ===== MODES ===== -->
+  <section id="modes" class="container">
+    <div class="section-head">
+      <div>
+        <h2>Game Modes</h2>
+        <p>Choose the mode that best suits your goal—practice, warm-up, or competitive play.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-mode="standard" role="tab">Standard</button>
+      <button class="tab" data-mode="swiftplay" role="tab">Swiftplay</button>
+      <button class="tab" data-mode="spikerush" role="tab">Spike Rush</button>
+      <button class="tab" data-mode="deathmatch" role="tab">Deathmatch</button>
+      <button class="tab" data-mode="teamdeathmatch" role="tab">Team Deathmatch</button>
+    </div>
+
+    <div class="mode-panel">
+      <div class="mode-card" id="modeMain">
+        <div class="mode-title">Standard Mode (Competitive / Unrated)</div>
+        <div class="mode-desc">
+          The core VALORANT experience featuring full economy, strategy, and rotation gameplay.
+        </div>
+        <ul class="mode-bullets">
+          <li>Round-based gameplay; first team to majority wins</li>
+          <li>Buy weapons and abilities using credits</li>
+          <li>Attackers plant the Spike; Defenders prevent or defuse</li>
+        </ul>
+      </div>
+      <div class="mode-card" id="modeSide">
+        <div class="mode-title">Who Is It For?</div>
+        <div class="mode-desc">
+          Players wanting the complete tactical and economic experience of VALORANT.
+        </div>
+        <ul class="mode-bullets">
+          <li>Team communication & coordination</li>
+          <li>Improving map awareness</li>
+          <li>Developing clutch and decision-making skills</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ===== MAPS ===== -->
+  <section id="maps" class="container">
+    <div class="section-head">
+      <div>
+        <h2>Maps</h2>
+        <p>Each map has unique strategies, angles, and rotations to master.</p>
+      </div>
+    </div>
+
+    <div class="maps">
+      <article class="card map" data-map="Ascent">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Ascent</div>
+          <div class="meta">Two sites | Mid control is crucial</div>
+        </div>
+      </article>
+      <article class="card map" data-map="Bind">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Bind</div>
+          <div class="meta">Two sites | Teleporters enable fast rotations</div>
+        </div>
+      </article>
+      <article class="card map" data-map="Haven">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Haven</div>
+          <div class="meta">Three sites | Heavy rotation pressure</div>
+        </div>
+      </article>
+      <article class="card map" data-map="Split">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Split</div>
+          <div class="meta">High elevation | Smokes are key</div>
+        </div>
+      </article>
+      <article class="card map" data-map="Lotus">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Lotus</div>
+          <div class="meta">Three sites | Rotating doors & many routes</div>
+        </div>
+      </article>
+      <article class="card map" data-map="Sunset">
+        <div class="cover"></div>
+        <div class="info">
+          <div class="name">Sunset</div>
+          <div class="meta">Two sites | Tight corridors & close angles</div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- ===== TIPS ===== -->
+  <section id="tips" class="container">
+    <div class="section-head">
+      <div>
+        <h2>Beginner Tips</h2>
+        <p>These fundamentals will rapidly improve your gameplay.</p>
+      </div>
+    </div>
+
+    <div class="tips">
+      <div class="tip">
+        <div class="t">1) Stop Before Shooting</div>
+        <div class="d">Moving reduces accuracy. Learn the rhythm: stop → aim → burst/track for better precision.</div>
+      </div>
+      <div class="tip">
+        <div class="t">2) Communication Wins Games</div>
+        <div class="d">Callouts, enemy locations, and ability cooldown info help your team prevent ambushes.</div>
+      </div>
+      <div class="tip">
+        <div class="t">3) Abilities Are Tools, Not Toys</div>
+        <div class="d">Use abilities with purpose: clearing angles, denying space, gaining info, or forcing multi-duels.</div>
+      </div>
+      <div class="tip">
+        <div class="t">4) Watch the Minimap</div>
+        <div class="d">The minimap shows ally deaths, weak areas, and enemy rotations. Use it constantly.</div>
+      </div>
+      <div class="tip">
+        <div class="t">5) Manage Economy Together</div>
+        <div class="d">Buy and save as a team. Coordinated buys drastically increase win chances.</div>
+      </div>
+      <div class="tip">
+        <div class="t">6) Warm Up Daily</div>
+        <div class="d">Use the range or Deathmatch 10–15 minutes per day to stabilize aim.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== FOOTER ===== -->
+  <footer class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:6px">
+          <span class="brand-badge"></span><span>VALORANT</span>
+        </div>
+        <div class="tiny">
+          This is an unofficial introduction page template.  
+          You may add images, gameplay clips, Agent details, or map screenshots.
+        </div>
+      </div>
+      <div style="text-align:left">
+        <div>Quick Links</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px">
+          <a class="pill" href="#about">Features</a>
+          <a class="pill" href="#agents">Agents</a>
+          <a class="pill" href="#modes">Modes</a>
+          <a class="pill" href="#maps">Maps</a>
+          <a class="pill" href="#tips">Tips</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== MODAL ===== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Map</div>
+        <button class="close" id="modalClose" aria-label="close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Modes data =====
+    const MODES = {
+      standard: {
+        title: "Standard Mode (Competitive / Unrated)",
+        desc: "The core VALORANT experience featuring full economy, strategy, and rotation gameplay.",
+        bullets: [
+          "Round-based gameplay; first team to majority wins",
+          "Buy weapons and abilities using credits",
+          "Attackers plant the Spike; Defenders prevent or defuse"
+        ],
+        sideTitle: "Who Is It For?",
+        sideDesc: "Players wanting the complete tactical and economic experience of VALORANT.",
+        sideBullets: [
+          "Team communication & coordination",
+          "Improving map awareness",
+          "Developing clutch and decision-making skills"
+        ]
+      },
+      swiftplay: {
+        title: "Swiftplay",
+        desc: "Shorter matches with faster pacing but keeps the fundamental structure of Standard mode.",
+        bullets: [
+          "Shorter rounds and fewer total rounds",
+          "Faster economy and more high-intensity fights",
+          "Ideal for quick play sessions"
+        ],
+        sideTitle: "Who Is It For?",
+        sideDesc: "Players who want shorter, faster matches without losing core tactical gameplay.",
+        sideBullets: [
+          "Quick warm-ups",
+          "Trying new Agents",
+          "Short playtime sessions"
+        ]
+      },
+      spikerush: {
+        title: "Spike Rush",
+        desc: "A casual, fast-paced mode with random weapons and power-up orbs.",
+        bullets: [
+          "Random weapons each round",
+          "Power-up orbs appear on the map",
+          "Great for new players to learn basics"
+        ],
+        sideTitle: "Who Is It For?",
+        sideDesc: "Players who want relaxed, quick matches with less pressure.",
+        sideBullets: [
+          "Learning new abilities",
+          "Practicing map familiarity",
+          "Playing casually with friends"
+        ]
+      },
+      deathmatch: {
+        title: "Deathmatch",
+        desc: "A pure gunplay warm-up mode with no abilities or economy.",
+        bullets: [
+          "No abilities",
+          "Respawn instantly after death",
+          "Focus on aim, tracking, and crosshair placement"
+        ],
+        sideTitle: "Who Is It For?",
+        sideDesc: "Players improving mechanical aim and weapon control.",
+        sideBullets: [
+          "Daily warm-up",
+          "Sensitivity testing",
+          "Practicing recoil control"
+        ]
+      },
+      teamdeathmatch: {
+        title: "Team Deathmatch",
+        desc: "Fast-paced team skirmishes with respawns and limited abilities.",
+        bullets: [
+          "Teams race to a kill target",
+          "Respawns enable continuous fighting",
+          "Abilities included but simplified"
+        ],
+        sideTitle: "Who Is It For?",
+        sideDesc: "Players wanting faster engagements and team-fight training.",
+        sideBullets: [
+          "Practicing positioning",
+          "Learning multi-duel mechanics",
+          "Improving fight consistency"
+        ]
+      }
+    };
+
+    // ===== Tabs behavior =====
+    const tabs = [...document.querySelectorAll(".tab")];
+    const modeMain = document.getElementById("modeMain");
+    const modeSide = document.getElementById("modeSide");
+
+    function renderMode(key){
+      const m = MODES[key];
+      modeMain.innerHTML = `
+        <div class="mode-title">${m.title}</div>
+        <div class="mode-desc">${m.desc}</div>
+        <ul class="mode-bullets">${m.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+      `;
+      modeSide.innerHTML = `
+        <div class="mode-title">${m.sideTitle}</div>
+        <div class="mode-desc">${m.sideDesc}</div>
+        <ul class="mode-bullets">${m.sideBullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+      `;
+    }
+
+    tabs.forEach(t=>{
+      t.addEventListener("click", ()=>{
+        tabs.forEach(x=>x.classList.remove("active"));
+        t.classList.add("active");
+        renderMode(t.dataset.mode);
+      });
+    });
+
+    // ===== Maps modal =====
+    const MAPS = {
+      Ascent:{
+        title:"Ascent",
+        body:"Mid control is essential, as it affects defensive rotation. Attackers often smoke Mid and push A or B with Initiator utility."
+      },
+      Bind:{
+        title:"Bind",
+        body:"Lacks a traditional Mid area, instead using two teleporters for fast rotations. Map control and awareness of TP sounds are crucial."
+      },
+      Haven:{
+        title:"Haven",
+        body:"Three bombsites create heavy defensive rotation stress. Fakes and quick rotations are very effective."
+      },
+      Split:{
+        title:"Split",
+        body:"Vertical angles and tight chokepoints demand strong smoke usage. Defenders excel at holding ground with utility."
+      },
+      Lotus:{
+        title:"Lotus",
+        body:"Three sites and rotating doors create unique routes for attack and defense. Flexible control tools shine here."
+      },
+      Sunset:{
+        title:"Sunset",
+        body:"Close-quarters map with tight corridors and corner fights. Flash and recon abilities help break defensive setups."
+      }
+    };
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+
+    document.querySelectorAll(".map").forEach(el=>{
+      el.addEventListener("click", ()=>{
+        const key = el.dataset.map;
+        const m = MAPS[key];
+        modalTitle.textContent = m.title;
+        modalBody.textContent = m.body;
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden","false");
+      });
+    });
+
+    function closeModal(){
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden","true");
+    }
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e)=>{
+      if(e.target === modal) closeModal();
+    });
+    window.addEventListener("keydown",(e)=>{
+      if(e.key === "Escape") closeModal();
+    });
+  </script>
+</body>
+</html>
